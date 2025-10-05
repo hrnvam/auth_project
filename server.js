@@ -1,13 +1,13 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const md5 = require('md5');
-const db = require('./db');
+const db = require('./db'); // теперь это Pool из pg
 
 const app = express();
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
-app.post('/register', (req, res) => {
+app.post('/register', async (req, res) => {
   const { name, age, email, phone, password } = req.body;
 
   if (name.length < 9 || name.length > 900)
@@ -22,25 +22,33 @@ app.post('/register', (req, res) => {
     return res.send("Пароль повинен бути від 9 до 100 символів");
 
   const password_md5 = md5(password);
-  const sql = `INSERT INTO users (name, age, email, phone, password_md5) VALUES (?, ?, ?, ?, ?)`;
+  const sql = `INSERT INTO users (name, age, email, phone, password_md5) VALUES ($1, $2, $3, $4, $5)`;
 
-  db.query(sql, [name, age, email, phone, password_md5], (err) => {
-    if (err) return res.send("Помилка: " + err.message);
+  try {
+    await db.query(sql, [name, age, email, phone, password_md5]);
     res.send("Реєстрація успішна!");
-  });
+  } catch (err) {
+    res.send("Помилка: " + err.message);
+  }
 });
 
-app.post('/login', (req, res) => {
+app.post('/login', async (req, res) => {
   const { phone, password } = req.body;
   const password_md5 = md5(password);
 
-  db.query('SELECT * FROM users WHERE phone = ? AND password_md5 = ?', [phone, password_md5], (err, results) => {
-    if (err) return res.send("Помилка бази даних");
-    if (results.length > 0)
+  try {
+    const result = await db.query(
+      'SELECT * FROM users WHERE phone = $1 AND password_md5 = $2',
+      [phone, password_md5]
+    );
+
+    if (result.rows.length > 0)
       res.send("Успішна авторизація!");
     else
       res.send("Невірний телефон або пароль");
-  });
+  } catch (err) {
+    res.send("Помилка бази даних: " + err.message);
+  }
 });
 
 app.listen(3000, () => console.log("Server running on http://localhost:3000"));

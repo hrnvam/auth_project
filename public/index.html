@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auth — Реєстрація / Вхід</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="bg-gradient-to-b from-pink-50 to-pink-100 min-h-screen flex items-center justify-center p-6"
+  >
+    <div class="bg-purple-50 rounded-xl p-4 min-w-[80%]">
+      <div class="flex gap-1 bg-purple-100 rounded-lg p-1 shadow-inner">
+        <button
+          id="tab-register"
+          class="flex-1 py-2 rounded-lg font-medium text-slate-700 bg-white shadow-sm transition-all"
+        >
+          Реєстрація
+        </button>
+        <button
+          id="tab-login"
+          class="flex-1 py-2 rounded-lg font-medium text-slate-500 hover:text-slate-700 hover:bg-white/70 transition-all"
+        >
+          Вхід
+        </button>
+      </div>
+
+      <!-- Register form -->
+      <form
+        id="registerForm"
+        class="mt-4 space-y-3"
+        method="POST"
+        action="/register"
+        novalidate
+      >
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Ім'я</label>
+          <input
+            id="reg-name"
+            name="name"
+            required
+            minlength="9"
+            maxlength="900"
+            class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-indigo-300 p-2"
+            placeholder="Ваше ім'я (9–900 символів)"
+          />
+          <p class="text-xs text-red-500 mt-1 hidden" id="err-name">
+            Ім'я має бути від 9 символів.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Вік</label>
+          <input
+            id="reg-age"
+            name="age"
+            type="number"
+            required
+            min="16"
+            max="95"
+            class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-indigo-300 p-2"
+            placeholder="Вік (16–95)"
+          />
+          <p class="text-xs text-red-500 mt-1 hidden" id="err-age">
+            Вік повинен бути від 16 до 95.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700">E‑mail</label>
+          <input
+            id="reg-email"
+            name="email"
+            type="email"
+            required
+            minlength="12"
+            maxlength="1000"
+            class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-indigo-300 p-2"
+            placeholder="email@example.com"
+          />
+          <p class="text-xs text-red-500 mt-1 hidden" id="err-email">
+            Email має бути валідним та не менше 12 символів.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700"
+            >Телефон</label
+          >
+          <input
+            id="reg-phone"
+            name="phone"
+            required
+            pattern="\d{10}"
+            inputmode="numeric"
+            maxlength="10"
+            class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-indigo-300 p-2"
+            placeholder="10 цифр"
+          />
+          <p class="text-xs text-red-500 mt-1 hidden" id="err-phone">
+            Телефон має містити рівно 10 цифр.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Пароль</label>
+          <input
+            id="reg-pass"
+            name="password"
+            type="password"
+            required
+            minlength="9"
+            maxlength="100"
+            class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-indigo-300 p-2"
+            placeholder="Пароль (9–100 символів)"
+          />
+          <p class="text-xs text-red-500 mt-1 hidden" id="err-pass">
+            Пароль має бути від 9 символів.
+          </p>
+        </div>
+
+        <div class="flex gap-3 items-center">
+          <button
+            type="submit"
+            class="px-4 py-2 bg-purple-500 text-white rounded-lg shadow hover:bg-indigo-700"
+          >
+            Зареєструватися
+          </button>
+          <button type="reset" class="px-3 py-2 border rounded-lg">
+            Очистити
+          </button>
+          <div id="reg-msg" class="text-sm ml-auto"></div>
+        </div>
+      </form>
+
+      <!-- Login form -->
+      <form
+        id="loginForm"
+        class="mt-4 space-y-3 hidden"
+        method="POST"
+        action="/login"
+        novalidate
+      >
+        <div>
+          <label class="block text-sm font-medium text-slate-700"
+            >Телефон</label
+          >
+          <input
+            id="log-phone"
+            name="phone"
+            required
+            pattern="\d{10}"
+            inputmode="numeric"
+            maxlength="10"
+            class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-indigo-300 p-2"
+            placeholder="10 цифр"
+          />
+          <p class="text-xs text-red-500 mt-1 hidden" id="log-err-phone">
+            Телефон має містити 10 цифр.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Пароль</label>
+          <input
+            id="log-pass"
+            name="password"
+            type="password"
+            required
+            minlength="9"
+            maxlength="100"
+            class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-indigo-300 p-2"
+            placeholder="Пароль (9–100 символів)"
+          />
+          <p class="text-xs text-red-500 mt-1 hidden" id="log-err-pass">
+            Пароль має бути від 9 символів.
+          </p>
+        </div>
+
+        <div class="flex gap-3 items-center">
+          <button
+            type="submit"
+            class="px-4 py-2 bg-purple-500 text-white rounded-lg shadow hover:bg-indigo-700"
+          >
+            Увійти
+          </button>
+          <button type="reset" class="px-3 py-2 border rounded-lg">
+            Очистити
+          </button>
+          <div id="log-msg" class="text-sm ml-auto"></div>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const tabReg = document.getElementById("tab-register");
+      const tabLog = document.getElementById("tab-login");
+      const regForm = document.getElementById("registerForm");
+      const loginForm = document.getElementById("loginForm");
+
+      function activateTab(active, inactive) {
+        active.classList.add("text-slate-700", "bg-white", "shadow-sm");
+        active.classList.remove("text-slate-500");
+        inactive.classList.remove("text-slate-700", "bg-white", "shadow-sm");
+        inactive.classList.add("text-slate-500");
+      }
+
+      tabReg.addEventListener("click", () => {
+        regForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+        activateTab(tabReg, tabLog);
+      });
+
+      tabLog.addEventListener("click", () => {
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+        activateTab(tabLog, tabReg);
+      });
+
+      regForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        document.getElementById("reg-msg").textContent = "";
+
+        const name = document.getElementById("reg-name").value.trim();
+        const age = Number(document.getElementById("reg-age").value);
+        const email = document.getElementById("reg-email").value.trim();
+        const phone = document.getElementById("reg-phone").value.trim();
+        const pass = document.getElementById("reg-pass").value;
+
+        let ok = true;
+
+        if (name.length < 9) {
+          document.getElementById("err-name").classList.remove("hidden");
+          ok = false;
+        } else document.getElementById("err-name").classList.add("hidden");
+
+        if (!(age >= 16 && age <= 95)) {
+          document.getElementById("err-age").classList.remove("hidden");
+          ok = false;
+        } else document.getElementById("err-age").classList.add("hidden");
+
+        if (email.length < 12) {
+          document.getElementById("err-email").classList.remove("hidden");
+          ok = false;
+        } else document.getElementById("err-email").classList.add("hidden");
+
+        if (!/^\d{10}$/.test(phone)) {
+          document.getElementById("err-phone").classList.remove("hidden");
+          ok = false;
+        } else document.getElementById("err-phone").classList.add("hidden");
+
+        if (pass.length < 9) {
+          document.getElementById("err-pass").classList.remove("hidden");
+          ok = false;
+        } else document.getElementById("err-pass").classList.add("hidden");
+
+        if (!ok) return;
+
+        try {
+          const formData = new URLSearchParams();
+          formData.append("name", name);
+          formData.append("age", age);
+          formData.append("email", email);
+          formData.append("phone", phone);
+          formData.append("password", pass);
+
+          const res = await fetch("/register", {
+            method: "POST",
+            body: formData,
+          });
+          const text = await res.text();
+          document.getElementById("reg-msg").textContent = text;
+        } catch (err) {
+          document.getElementById("reg-msg").textContent = "Помилка мережі";
+        }
+      });
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        document.getElementById("log-msg").textContent = "";
+        const phone = document.getElementById("log-phone").value.trim();
+        const pass = document.getElementById("log-pass").value;
+        let ok = true;
+        if (!/^\d{10}$/.test(phone)) {
+          document.getElementById("log-err-phone").classList.remove("hidden");
+          ok = false;
+        } else document.getElementById("log-err-phone").classList.add("hidden");
+        if (pass.length < 9) {
+          document.getElementById("log-err-pass").classList.remove("hidden");
+          ok = false;
+        } else document.getElementById("log-err-pass").classList.add("hidden");
+        if (!ok) return;
+
+        try {
+          const formData = new URLSearchParams();
+          formData.append("phone", phone);
+          formData.append("password", pass);
+          const res = await fetch("/login", { method: "POST", body: formData });
+          const text = await res.text();
+          document.getElementById("log-msg").textContent = text;
+        } catch (err) {
+          document.getElementById("log-msg").textContent = "Помилка мережі";
+        }
+      });
+    </script>
+  </body>
+</html>
